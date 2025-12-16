@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo - Teixeira Móveis</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+  <h1>Catálogo de Produtos</h1>
+  <div class="header-buttons">
+    <button id="admin-btn" style="display: none;" onclick="irParaAdmin()">Painel Administrativo</button>
+    <button onclick="logout()">Sair</button>
+  </div>
+</header>
+<div class="filtros">
+  <input type="text" id="busca" placeholder="🔍 Buscar produto..." oninput="carregarProdutos()" />
+  <select id="ordenar" onchange="carregarProdutos()">
+    <option value="">Ordenar por...</option>
+    <option value="name">Nome</option>
+    <option value="price">Preço</option>
+    <option value="stock">Estoque</option>
+  </select>
+  <select id="filtroEstoque" onchange="carregarProdutos()">
+    <option value="">Todos</option>
+    <option value="5">Estoque ≤ 5</option>
+    <option value="1">Estoque ≤ 1</option>
+  </select>
+</div>
+
+  <main class="admin-container">
+    <h3>Adicionar Produto</h3>
+        <div class="adicionar-produto">
+        <input type="text" id="idProduto" placeholder="ID do Produto" />
+        <input type="text" id="nome" placeholder="Nome do Produto" />
+        <input type="number" id="preco" placeholder="Preço Base" />
+        <input type="number" id="estoqueLoja1" placeholder="Estoque Loja 1" />
+        <input type="number" id="estoqueLoja5" placeholder="Estoque Loja 5" />
+        <button onclick="adicionarProduto()">Adicionar</button>
+        </div>
+
+    <p id="mensagem"></p>89=
+    <div class="importar-excel">
+      <h3>📦 Atualizar Estoque via Excel</h3>
+      <input type="file" id="excelFile" accept=".xlsx, .xls" />
+      <button onclick="importarExcel()">Importar Estoque</button>
+      <p id="mensagemExcel"></p>
+    </div>
+
+    <h3>Produtos cadastrados</h3>
+    <table id="tabela-produtos">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Preço Base</th>
+      <th>Preço à Vista (+20%)</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
